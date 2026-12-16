@@ -1,6 +1,7 @@
 import json
 from urllib.parse import unquote
 
+import pytest
 from fastapi.testclient import TestClient
 
 from domain import Player
@@ -298,3 +299,44 @@ def test_recover_old_riot_id_spacing_and_dedupe_incremental(tmp_path):
             status["status"] == "paused" and "identidad guardada" in status["message"]
         )
         assert riot.account_calls == 2
+
+
+@pytest.mark.parametrize(
+    ("bindings", "tag", "error"),
+    [
+        ([("canonical#test", "known")], "TEST", None),
+        ([], "TEST", "devuelto no coincide"),
+        (
+            [("canonical#test", "known"), ("former name#test", "other")],
+            "TEST",
+            "otra identidad",
+        ),
+        ([("canonical#test", "other")], "TEST", "otra identidad"),
+        ([("canonical#mock", "known")], "MOCK", "devuelto no coincide"),
+    ],
+)
+def test_account_alias_requires_canonical_binding(tmp_path, bindings, tag, error):
+    class CanonicalRiot:
+        def get(self, host, method, path, params, guard):
+            assert method == "account" and path.endswith("/Former%20Name/TEST")
+            return {"gameName": "Canonical", "tagLine": tag, "puuid": "known"}
+
+    manager = Scouting(
+        tmp_path / "personal.sqlite", tmp_path / "draft.sqlite", CanonicalRiot()
+    )
+    manager.setup()
+    with manager.connect() as db, db:
+        db.executemany("INSERT INTO riot_aliases VALUES (?,?)", bindings)
+
+    if error:
+        with pytest.raises(Stop, match=error):
+            manager.account(" Former Name # TEST ")
+        with manager.connect() as db:
+            assert set(db.execute("SELECT alias,uid FROM riot_aliases")) == set(
+                bindings
+            )
+    else:
+        assert manager.account(" Former Name # TEST ") == "known"
+        with manager.connect() as db:
+            assert manager.bound_uids(db, "former name#test") == {"known"}
+            assert manager.bound_uids(db, "CANONICAL#TEST") == {"known"}

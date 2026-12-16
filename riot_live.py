@@ -240,14 +240,27 @@ class Scouting:
             alias = riot_key(data["gameName"] + "#" + data["tagLine"])
         except (TypeError, KeyError, ValueError):
             raise Stop("Riot no devolvió una identidad válida") from None
-        if not isinstance(uid, str) or not uid.strip() or alias != riot_key(name):
-            raise Stop("El Riot ID devuelto no coincide con el solicitado")
+        if not isinstance(uid, str) or not uid.strip():
+            raise Stop("Riot no devolvió una identidad válida")
 
+        requested = riot_key(name)
         with self.connect() as db, db:
-            if self.bound_uids(db, name) - {uid}:
+            db.execute("BEGIN IMMEDIATE")
+            canonical_uids = self.bound_uids(db, alias)
+            if self.bound_uids(db, requested) - {uid} or canonical_uids - {uid}:
                 raise Stop("Riot ID asociado a otra identidad local")
+            # An existing canonical binding corroborates an alias returned by
+            # Account-V1. Do not trust mismatches for an unknown account.
+            if requested != alias and (
+                canonical_uids != {uid}
+                or requested.rsplit("#", 1)[1] != alias.rsplit("#", 1)[1]
+            ):
+                raise Stop("El Riot ID devuelto no coincide con el solicitado")
             db.execute("INSERT OR IGNORE INTO accounts VALUES(?,?)", (uid, alias))
-            db.execute("INSERT OR IGNORE INTO riot_aliases VALUES(?,?)", (alias, uid))
+            db.executemany(
+                "INSERT OR IGNORE INTO riot_aliases VALUES(?,?)",
+                ((key, uid) for key in {alias, requested}),
+            )
         return uid
 
     def matches(self, db, job, uid, queue, until):

@@ -1,5 +1,11 @@
 # DraftIQ — notas de lanzamiento
 
+## v1.0.1
+
+Corrige la actualización de Scouting cuando Riot devuelve un nombre canónico
+distinto con el mismo tag. El PUUID debe estar vinculado localmente al nombre
+canónico y no puede contradecir ningún vínculo existente.
+
 Cierre de la herramienta local: simulador manual, Full Fearless, Meta,
 relaciones, scouting, pools, laboratorio e historial. Se incorporan instalador
 y lanzador Windows; el modo manual se activa al arrancar y al recuperar
