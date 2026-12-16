@@ -1,0 +1,529 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  font:
+    14px "Segoe UI",
+    sans-serif;
+  background: #080d16;
+  color: #e1eaf8;
+  --a: #52efc4;
+  --line: #263549;
+}
+main {
+  height: 100dvh;
+  min-height: 690px;
+  min-width: 1100px;
+  max-width: 1720px;
+  margin: auto;
+  padding: 12px 2vw;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: radial-gradient(ellipse at top, #132239, transparent 65%);
+}
+h1,
+h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+i,
+em,
+.on {
+  color: var(--a);
+}
+i {
+  font: 30px Arial;
+  vertical-align: middle;
+}
+em,
+small {
+  font: 700 12px monospace;
+  letter-spacing: 1.5px;
+}
+span,
+nav {
+  color: #abbbd2;
+  font-size: 13px;
+}
+nav,
+aside,
+section,
+footer {
+  background: #101925;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+nav {
+  padding: 8px 14px;
+}
+button,
+input,
+select {
+  border: 1px solid #314158;
+  background: #182436;
+  padding: 7px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: #e0ebff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+button:hover:enabled,
+.on,
+input:focus {
+  border-color: var(--a);
+  color: var(--a);
+}
+input {
+  cursor: text;
+  accent-color: var(--a);
+}
+button:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  background: var(--a);
+  color: #05241e !important;
+  font-weight: bold;
+}
+article {
+  display: grid;
+  grid-template-columns: 23% 1fr 23%;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+aside,
+section,
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  min-width: 0;
+}
+.Azul {
+  --side: #63b7ff;
+}
+.Rojo {
+  --side: #ff768e;
+}
+aside {
+  border-top: 2px solid var(--side, var(--line));
+}
+small,
+section h2 {
+  color: var(--side, var(--a));
+}
+.bans,
+footer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.slot,
+footer div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #0a111d;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: #75869e;
+  overflow: hidden;
+  min-height: 0;
+}
+.slot img,
+footer img {
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.bans .slot {
+  height: clamp(36px, 5vh, 58px);
+}
+.bans img {
+  filter: grayscale(0.75);
+}
+.picks,
+.picks .slot,
+strong {
+  flex: 1;
+}
+.picks .slot {
+  justify-content: start;
+  padding-right: 6px;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--side) 10%, #101925),
+    #0a111d
+  );
+}
+.slot b {
+  font: 16px monospace;
+}
+.picks b:not(.pick-code) {
+  margin: 0 12px;
+  color: var(--side);
+}
+.picks .slot,
+footer div {
+  position: relative;
+}
+.picks .pick-code,
+footer .pick-code {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #080d16ef;
+  color: var(--side);
+  font: 700 12px monospace;
+  padding: 2px 4px;
+  border-radius: 0 5px 0 0;
+}
+strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.slot:has(img) strong {
+  color: white;
+}
+.slot select {
+  padding: 4px;
+  font-size: 12px;
+}
+.active {
+  outline: 2px solid var(--side);
+  color: var(--side);
+}
+section input {
+  flex: 1;
+}
+.champions {
+  flex: 1;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  align-content: start;
+  gap: 5px;
+  scrollbar-color: #344960 transparent;
+}
+.champions button {
+  position: relative;
+  padding: 2px;
+  font-size: 11px;
+  background: #0a111d;
+}
+.champions button:disabled {
+  filter: grayscale(1);
+  opacity: 0.32;
+}
+.champions img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 3px;
+}
+.champions b {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  background: var(--a);
+  color: #06191a;
+  padding: 3px 6px;
+}
+footer {
+  grid-template-columns: repeat(20, 1fr);
+  padding: 7px;
+}
+footer div {
+  height: 36px;
+  color: var(--side);
+  font: 12px monospace;
+  border-bottom-color: var(--side);
+}
+.editing {
+  grid-template-columns: 26% 1fr;
+  overflow: auto;
+}
+.editing aside {
+  overflow: auto;
+}
+.editing aside > * {
+  flex-shrink: 0;
+}
+[role="alert"] {
+  color: #ff8499;
+}
+@media (max-height: 800px) {
+  main {
+    gap: 6px;
+    padding-block: 6px;
+  }
+  aside,
+  section {
+    padding: 9px;
+    gap: 6px;
+  }
+}
+.champions {
+  grid-auto-rows: max-content;
+}
+.champions button {
+  min-height: 84px;
+}
+.champions img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.picks img {
+  max-width: 34%;
+}
+.picks .slot {
+  flex-basis: 0;
+}
+
+dialog.scout {
+  width: min(1050px, 95vw);
+  padding: 22px;
+}
+.scout h2 {
+  margin-bottom: 6px;
+}
+.hist {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.hbar,
+.hrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.hbar > * {
+  flex: 1;
+  min-width: 100px;
+}
+.hbar input {
+  min-width: 146px;
+}
+.hrow {
+  padding: 8px;
+  border-bottom: 1px solid #293953;
+  background: #101c2b;
+}
+.hrow b {
+  min-width: 142px;
+}
+.hrow strong {
+  flex: 0 0 auto;
+  color: var(--a);
+  margin-left: auto;
+}
+.hrow img {
+  border-radius: 7px;
+}
+.hrows {
+  max-height: 48vh;
+  overflow: auto;
+}
+.individual {
+  clear: both;
+  padding: 10px;
+  color: #abdee5;
+}
+.individual summary {
+  max-width: 100%;
+  width: 100%;
+  white-space: normal;
+  cursor: pointer;
+}
+.individual .hrow strong {
+  margin-left: 0;
+}
+.individual .hbar select {
+  flex-basis: 42%;
+}
+.individual .hbar select:nth-child(2) {
+  flex-grow: 2;
+}
+
+.individual .hrow {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+}
+.individual .hrow strong,
+.individual .hrow span {
+  grid-column: 1/-1;
+}
+.individual + .profile {
+  margin-top: 4px;
+}
+
+.trainingNav {
+  font-size: 12px;
+  gap: 10px;
+}
+.trainingNav label {
+  white-space: nowrap;
+}
+.trainingNav button,
+.trainingNav select {
+  padding-inline: 8px;
+}
+.seriesLaunch,
+.cpuWait {
+  border-color: #337a74;
+  color: #6fe9cf;
+}
+.cpuWait {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  font-size: 13px;
+}
+.footnote .trainingEvidence {
+  min-width: 0;
+  text-align: left;
+  color: var(--a);
+}
+.footnote .scarcity {
+  color: #ffcc8a;
+  flex-shrink: 0;
+}
+.footnote button:last-child {
+  flex-shrink: 0;
+}
+.tileBox .tile.lockedPick {
+  opacity: 1;
+  background: #1b1522;
+}
+.tileBox .lockedPick img {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+.champions .tileBox .lockedPick b {
+  background: #552941;
+  color: #ffc8d4;
+  font-size: 10px;
+}
+@media (max-width: 1450px) {
+  .seriesLaunch {
+    font-size: 12px;
+  }
+  header .dataSource span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 1250px) {
+  .trainingNav {
+    gap: 6px;
+  }
+  .trainingNav label,
+  .trainingNav button {
+    font-size: 11px;
+  }
+  header .dataSource {
+    display: none;
+  }
+}
+
+.draftScope {
+  display: block;
+  padding: 2px 7px;
+  color: #aabed6;
+  font-size: 11px;
+}
+
+.draftContext {
+  border: 1px solid #395571;
+  background: #141e2c;
+  margin-block: 8px;
+  padding: 8px 12px;
+  color: #dce8f6;
+  font-size: 13px;
+  min-width: 0;
+}
+.draftContext header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.draftContext .contextBody {
+  max-height: min(158px, 22vh);
+  overflow: auto;
+  padding-inline-end: 6px;
+}
+.draftContext p,
+.draftContext h3 {
+  margin: 7px 0;
+}
+.draftContext .contextTable {
+  overflow-x: auto;
+}
+.draftContext table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.draftContext th,
+.draftContext td {
+  border-bottom: 1px solid #30445a;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.banMotives {
+  padding-inline-start: 20px;
+}
+
+main:has(.draftContext) article {
+  min-height: 240px;
+}
+.champions .inspect.contextInspect {
+  top: 24px;
+}
+
+.contextLabFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 8px;
+}
+.contextLabFilters label {
+  display: grid;
+  gap: 3px;
+}
+.labLaunch {
+  align-self: flex-start;
+}
+.advice .alt span {
+  display: block;
+}
+
+.riotNotice {
+  display: block;
+  color: #aeb9c6;
+  font:
+    11px/1.3 system-ui,
+    sans-serif;
+}
+.advancedAdvice {
+  position: relative;
+}
+.advancedAdvice[open] {
+  padding-bottom: 4px;
+}

@@ -1,0 +1,229 @@
+dialog.seriesModal {
+  width: min(1150px, 97vw);
+  padding: 0;
+  max-height: 94dvh;
+  color: #e2edf9;
+  font-size: 13px;
+  line-height: 1.45;
+  background: #0c1521;
+}
+.seriesTop,
+.seriesTools,
+.seriesScore,
+.seriesHeading,
+.seriesScoreEntry,
+.seriesPortraits {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.seriesTop,
+.seriesScore {
+  justify-content: space-between;
+  background: linear-gradient(105deg, #163248, #102032);
+  padding: 12px 18px;
+}
+.seriesTop {
+  border-bottom: 1px solid #284560;
+}
+.seriesTop h2 {
+  font-size: 19px;
+}
+.seriesModal [role="alert"] {
+  margin: 10px 18px;
+}
+.seriesColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 12px;
+  padding: 12px;
+}
+.seriesMain,
+.seriesSide {
+  min-width: 0;
+  max-height: calc(94dvh - 128px);
+  overflow: auto;
+  scrollbar-color: #334e68 #0b1522;
+  scrollbar-width: thin;
+}
+.seriesMain {
+  padding: 0 8px 4px 4px;
+}
+.seriesModal h3 {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 14px 0 4px;
+}
+.seriesScore h3,
+.seriesCard h3 {
+  margin: 0;
+}
+.seriesModal p,
+.seriesModal span {
+  color: #a8bdd2;
+  font-size: 12px;
+  margin: 3px 0;
+}
+.seriesModal h3,
+.seriesModal p,
+.seriesStored {
+  overflow-wrap: anywhere;
+}
+.seriesModal button,
+.seriesModal input,
+.seriesModal select {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.seriesScore {
+  border-radius: 9px;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.seriesScore b {
+  font-size: 20px;
+  color: var(--a);
+  vertical-align: middle;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.seriesTools {
+  margin: 8px 0;
+}
+.seriesHeading {
+  padding: 6px 0;
+  justify-content: space-between;
+}
+.seriesHeading > b {
+  font-size: 14px;
+}
+.seriesScoreEntry {
+  padding: 8px 10px;
+  border: 1px solid #30867d;
+  border-radius: 8px;
+  margin: 5px 0 10px;
+}
+.seriesScoreEntry b {
+  margin-right: auto;
+  color: var(--a);
+}
+.seriesLineups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.seriesLineups > div,
+.seriesCard,
+.seriesDecision {
+  border: 1px solid #243952;
+  border-radius: 9px;
+  background: #111f2f;
+  padding: 10px;
+}
+.seriesLineups > div + div small {
+  color: #f2af8f;
+}
+.seriesPortraits {
+  margin: 6px 0;
+}
+.seriesPortraits > div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.seriesPortraits img {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+}
+.seriesLocks {
+  margin: 10px 0;
+}
+.seriesLocks summary {
+  max-width: none;
+  padding: 7px 10px;
+  font-weight: 600;
+  color: #ffc68e;
+}
+.seriesLocks summary::after {
+  float: right;
+  content: "+";
+}
+.seriesLocks[open] summary::after {
+  content: "−";
+}
+.seriesLock,
+.seriesPool {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  padding: 6px;
+  border-bottom: 1px solid #22344a;
+}
+.seriesLock {
+  grid-template-columns: 26px 1fr 1fr;
+  font-size: 12px;
+  color: #bdd1e6;
+}
+.seriesPool {
+  grid-template-columns: 170px 38px 1fr;
+  padding-block: 4px;
+}
+.seriesPool > b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seriesPool .seriesScarce {
+  color: #ffbe77;
+}
+.seriesPool .seriesChamp {
+  display: inline-block;
+  border-radius: 4px;
+  background: #16283c;
+  margin: 2px 4px 2px 0;
+  padding: 2px 6px;
+  color: #ddeafa;
+}
+.seriesChamp b {
+  color: #79e0c9;
+}
+.seriesDecision + .seriesDecision {
+  margin-top: 6px;
+}
+.seriesSide {
+  padding-right: 3px;
+}
+.seriesCard + .seriesCard {
+  margin-top: 10px;
+}
+.seriesCard > input {
+  width: 100%;
+  margin-top: 7px;
+}
+.seriesCard label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
+}
+.seriesCard .primary {
+  width: 100%;
+  margin-top: 6px;
+}
+.seriesStored {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+
+.fearlessOutlook {
+  padding: 10px 0;
+}
+.fearlessOutlook label {
+  margin-left: 12px;
+}
+.fearlessOutlook li {
+  margin: 4px 0;
+}

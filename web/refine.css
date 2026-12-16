@@ -1,0 +1,51 @@
+dialog.refine {
+  width: min(1100px, 96vw);
+  padding: 20px;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.refine p {
+  color: #b2c9df;
+  margin: 8px 0;
+}
+.refine h3 {
+  color: var(--a);
+  font-weight: bold;
+  margin: 12px 0 4px;
+}
+.twoSides,
+.proposal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.proposal {
+  grid-template-columns: 1fr 2fr 1.6fr;
+  align-items: center;
+}
+.proposal,
+.evidenceRow {
+  background: #0b1624;
+  border: 1px solid #243348;
+  margin: 5px 0;
+  padding: 9px;
+  border-radius: 8px;
+}
+.refine button,
+.refine select {
+  margin: 2px;
+}
+.refine .fav {
+  color: #5bdbbb;
+}
+.refine .against {
+  color: #ffab88;
+}
+.reviewTools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.picks .slot select {
+  max-width: 110px;
+}

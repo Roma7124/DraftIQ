@@ -1,0 +1,303 @@
+.advice,
+.alt,
+.advTabs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.advice {
+  min-height: 40px;
+}
+.advice button,
+.advice select {
+  font-size: 12px;
+}
+.advice .alt {
+  flex: 1;
+  max-width: 195px;
+  padding: 3px 7px;
+  text-align: left;
+  line-height: 1.23;
+  background: #102431;
+  border-color: #234354;
+}
+.alt img {
+  width: 30px;
+  border-radius: 6px;
+}
+.alt span {
+  display: block;
+  font-size: 11px;
+  color: #8bcabc;
+}
+.alt div,
+.alt span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compareDraft {
+  margin-left: auto;
+}
+dialog:is(.adviceDialog, .adviceExplorer) {
+  width: min(940px, 94vw);
+  padding: 22px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+:is(.adviceDialog, .adviceExplorer) p {
+  color: #b0c3dc;
+  margin: 5px 0;
+  white-space: normal;
+}
+.advTabs {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.advTabs > div,
+.advSides > div,
+.advRole {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #0b1624;
+}
+.advTabs > div {
+  flex: 1;
+}
+.advSides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.advSides b,
+.advRole b {
+  color: #52efc4;
+}
+.advSides div + div b,
+.adviceDialog .caution {
+  color: #ffc47f;
+}
+.advSides p {
+  border-top: 1px solid #293953;
+  padding-top: 6px;
+}
+.advRole {
+  margin-bottom: 3px;
+}
+:is(.adviceDialog, .adviceExplorer) h3 {
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.advice .conditionalLaunch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 3px 9px;
+  min-height: 38px;
+  text-align: left;
+  background: #15273c;
+  border-color: #375878;
+  color: #a7dcff;
+}
+.advice .duoLaunch {
+  background: linear-gradient(110deg, #153d41, #132b35);
+  border-color: #3ab699;
+  color: var(--a);
+}
+.conditionalLaunch img {
+  display: inline-block;
+  width: 30px;
+  border-radius: 6px;
+  border: 1px solid #376968;
+}
+.conditionalLaunch img + img {
+  margin-left: -6px;
+}
+.conditionalLaunch span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #c9d6e9;
+}
+.advice .alt,
+.advice .alt div {
+  min-width: 0;
+}
+.advice .alt b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1350px) {
+  .advice {
+    gap: 5px;
+  }
+  .advice .alt {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .advice .alt img {
+    width: 26px;
+  }
+}
+dialog.conditionalPanel {
+  width: min(990px, 96vw);
+  max-height: 94dvh;
+  padding: 0;
+  background: #0c1521;
+  color: #e0ebff;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.conditionalPanel[open] {
+  display: flex;
+  flex-direction: column;
+}
+.rotationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: linear-gradient(110deg, #163448, #102034);
+  border-bottom: 1px solid #284560;
+}
+.rotationHeader p,
+.rotationScroll p {
+  color: #b5c8dd;
+}
+.rotationScroll {
+  padding: 14px 20px;
+  overflow: auto;
+  scrollbar-color: #334e68 #0b1522;
+}
+.rotationScroll .contextLabel {
+  font-weight: 600;
+  color: #e0ebff;
+}
+.rotationScroll .ordinalWarning {
+  color: #ffc47f;
+  display: block;
+  margin-bottom: 4px;
+}
+.frequencyScope {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 9px 0 6px;
+}
+.frequencyScope div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  background: #132438;
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+.frequencyScope b,
+.rotationScroll h3,
+.duoRow > b,
+.singleRow > b:last-of-type {
+  color: var(--a);
+}
+.rotationScroll h3 {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 14px 0 3px;
+}
+.singleRow,
+.duoRow {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  background: #101e2d;
+  border-radius: 7px;
+  margin: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+.singleRow {
+  grid-template-columns: 1fr 0.8fr 1fr;
+}
+.duoRow {
+  grid-template-columns: minmax(300px, 2.3fr) repeat(4, 1fr);
+}
+.rowHead {
+  background: none;
+  padding-block: 4px 1px;
+}
+.rowHead span {
+  font-size: 12px;
+}
+.duoRow span,
+.singleRow span {
+  color: #c3d4e8;
+}
+.frequencyChampion,
+.duoPicks > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.frequencyChampion img {
+  width: 30px;
+  border-radius: 5px;
+}
+.duoPicks > span {
+  display: block;
+  margin-top: 3px;
+  color: #a4bcd2;
+  font-size: 12px;
+}
+.duoRow.fitOnly {
+  display: flex;
+  flex-wrap: wrap;
+}
+.duoRow.fitOnly .duoPicks {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.duoRow .fitNotice {
+  grid-column: 2/-1;
+}
+.frequencyNote {
+  margin-top: 12px;
+  border-left: 3px solid #c59764;
+  padding: 8px 12px;
+  background: #172232;
+  border-radius: 3px 7px 7px 3px;
+}
+.frequencyNote b {
+  color: #ffc47f;
+}
+
+.explorerOpen {
+  flex-shrink: 0;
+  max-width: 104px;
+  line-height: 1.1;
+  padding: 4px 6px;
+}
+.explorerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.explorerChoices {
+  max-height: 55dvh;
+  overflow: auto;
+  padding-right: 6px;
+}
+.explorerChoices summary {
+  cursor: pointer;
+  padding: 4px;
+}
+.explorerGrid .advRole {
+  font-size: 12px;
+}
